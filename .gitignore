@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Frontend build and cache
+frontend/.angular/
+frontend/dist/
+
+# Backend build
+backend/target/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,19 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${BOOKSHELF_POSTGRES_DB:-bookshelf}
+      POSTGRES_USER: ${BOOKSHELF_POSTGRES_USER:-bookshelf}
+      POSTGRES_PASSWORD: ${BOOKSHELF_POSTGRES_PASSWORD:-bookshelf}
+    ports:
+      - "${BOOKSHELF_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - bookshelf-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bookshelf-postgres-data:

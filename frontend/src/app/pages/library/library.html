@@ -1,0 +1,42 @@
+<section class="page" aria-labelledby="library-title">
+  <header class="page__header">
+    <div><p>Tu colección</p><h1 id="library-title">Mi biblioteca</h1></div>
+    @if (books().length) { <span class="book-count">{{ books().length }} {{ books().length === 1 ? 'libro' : 'libros' }}</span> }
+  </header>
+
+  @if (loading()) {
+    <p class="message" role="status">Cargando tu biblioteca…</p>
+  } @else if (error()) {
+    <div class="message message--error" role="alert">
+      <p>No hemos podido conectar con la biblioteca.</p>
+      <button type="button" (click)="loadLibrary()">Reintentar</button>
+    </div>
+  } @else if (books().length === 0) {
+    <div class="empty-state">
+      <span aria-hidden="true">□</span><h2>Tu estantería está esperando</h2>
+      <p>Aquí aparecerán los libros que guardes y su estado de lectura.</p>
+      <a routerLink="/explorar">Explorar libros</a>
+    </div>
+  } @else {
+    <ul class="book-grid" aria-label="Libros de tu biblioteca">
+      @for (book of books(); track book.id) {
+        <li class="book-card">
+          <div class="book-cover" aria-hidden="true">
+            @if (book.coverUrl) { <img [src]="book.coverUrl" alt="" /> } @else { <span>{{ book.title.charAt(0) }}</span> }
+          </div>
+          <div class="book-card__body">
+            <span class="status">{{ statusLabel(book.status) }}</span>
+            <h2>{{ book.title }}</h2>
+            <p class="authors">{{ book.authors.join(', ') }}</p>
+            @if (book.publishedYear || book.pageCount) {
+              <p class="details">
+                @if (book.publishedYear) { <span>{{ book.publishedYear }}</span> }
+                @if (book.pageCount) { <span>{{ book.pageCount }} páginas</span> }
+              </p>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
